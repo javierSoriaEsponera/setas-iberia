@@ -1,47 +1,53 @@
-# Informe de calibración (2026-11-02)
+# Informe de calibración (2026-12-21)
 
-371 presencias, 1452 filas en total, 3 temporadas validadas.
+642 presencias, 3311 filas en total, 6 temporadas validadas.
 
 Validación dejando fuera una temporada completa cada vez (el modelo nunca ve la
 temporada que predice). AUC: 0,5 = azar, 1 = perfecto.
 
 | | AUC |
 |---|---|
-| Modelo calibrado (LightGBM) | 0.860 |
-| Modelo heurístico actual | 0.501 |
+| Modelo calibrado (LightGBM) | 0.848 |
+| Modelo heurístico actual | 0.518 |
 
 **Se usa el modelo calibrado** en la previsión diaria (mezclado con el heurístico).
 
 ## Por temporada
 | season | presencias | auc_modelo | auc_heuristico |
 |---|---|---|---|
-| 2023-24 | 20 | 0.935 | 0.570 |
-| 2024-25 | 25 | 0.924 | 0.613 |
-| 2025-26 | 280 | 0.849 | 0.486 |
+| 2014-15 | 11 | 0.967 | 0.906 |
+| 2022-23 | 16 | 0.921 | 0.816 |
+| 2023-24 | 32 | 0.920 | 0.645 |
+| 2024-25 | 34 | 0.929 | 0.640 |
+| 2025-26 | 496 | 0.835 | 0.485 |
+| 2026-27 | 14 | 0.777 | 0.460 |
 
 ## Por especie (predicciones fuera de muestra)
 | especie | presencias | auc_modelo | auc_heuristico |
 |---|---|---|---|
-| Boletus pinophilus | 135 | 0.798 | 0.422 |
-| Imleria badia | 136 | 0.788 | 0.625 |
-| Lactarius deliciosus | 20 | 0.945 | 0.622 |
-| Lepista nuda | 10 | 0.867 | 0.373 |
+| Amanita caesarea | 15 | 0.919 | 0.864 |
+| Boletus aereus | 17 | 0.973 | 0.762 |
+| Boletus pinophilus | 243 | 0.813 | 0.470 |
+| Cantharellus cibarius | 10 | 0.975 | 0.433 |
+| Imleria badia | 244 | 0.786 | 0.578 |
+| Lactarius deliciosus | 42 | 0.898 | 0.669 |
+| Lepista nuda | 13 | 0.764 | 0.534 |
 
 ## Variables más importantes
 | variable | ganancia |
 |---|---|
-| doy_sin | 3192.892 |
-| ph | 1581.480 |
-| balance_30 | 1430.818 |
-| sp | 1382.687 |
-| elev | 791.966 |
-| doy_cos | 734.712 |
-| tmax_5 | 586.082 |
-| host_roble | 509.866 |
-| sm_7 | 455.605 |
-| rain_14_21 | 450.495 |
-| tmin_5 | 441.607 |
-| rain_21_35 | 405.171 |
+| doy_sin | 5073.576 |
+| sp | 3327.241 |
+| balance_30 | 2844.206 |
+| ph | 2413.584 |
+| elev | 1501.083 |
+| doy_cos | 1229.334 |
+| tmax_5 | 1120.360 |
+| host_abeto | 940.241 |
+| host_pino_montano | 861.347 |
+| host_castano | 847.504 |
+| host_roble | 841.407 |
+| rain_14_21 | 782.216 |
 
 Las citas de GBIF tienen sesgo de observación (más cerca de pueblos y caminos). Las
 ausencias registradas en campo y los hallazgos propios con fecha exacta mejoran mucho el modelo.

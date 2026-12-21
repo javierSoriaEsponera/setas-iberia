@@ -1,5 +1,5 @@
 {
- "trained": "2026-11-02",
+ "trained": "2026-12-21",
  "features": [
   "rain_0_7",
   "rain_7_14",
@@ -40,11 +40,11 @@
   "lengua_vaca",
   "amanita_caesarea"
  ],
- "presences": 371,
- "rows": 1452,
- "seasons": 3,
- "auc_model": 0.86,
- "auc_heuristic": 0.501,
- "p_ref": 0.9945807629826359,
+ "presences": 642,
+ "rows": 3311,
+ "seasons": 6,
+ "auc_model": 0.848,
+ "auc_heuristic": 0.518,
+ "p_ref": 0.9847636702933934,
  "adopt": true
 }
